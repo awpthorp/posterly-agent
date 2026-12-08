@@ -105,6 +105,10 @@ MCP server through OAuth. See [OpenAI packaging and review](openai/README.md) fo
 the listing, review cases, and ZIP build instructions. Directory review and
 publication are still pending.
 
+## Rakazo plugin
+
+A neutral hosted plugin for the Rakazo marketplace lives at [`rakazo/posterly/`](rakazo/posterly/). It uses the full profile at `https://www.poster.ly/api/mcp`.
+
 ## Setup
 
 1. Create a posterly account at [poster.ly](https://www.poster.ly) and connect your social accounts.
