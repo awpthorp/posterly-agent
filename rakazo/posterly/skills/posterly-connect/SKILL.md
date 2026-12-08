@@ -55,9 +55,9 @@ the conversation. Do not repeat the key.
 
 API and MCP calls need a paid plan plus the API and MCP add-on. The add-on is
 $3 a month on Starter, $4 on Pro, $5 on Power, or $29 on Agency. Bought with a
-yearly plan it is $29, $38, $48, or $278 a year for those same plans. Added
-later to a plan that is already paid, it is the monthly price. It is not
-available on weekly plans.
+yearly plan, or added to a yearly trial, it is $29, $38, $48, or $278 a year
+for those same plans. Added later to a plan that is already paid, it is the
+monthly price. It is not available on weekly plans.
 
 A new account can include the add-on in the 7-day free trial on a monthly or
 yearly plan. A card is required to start the trial, and the add-on is billed

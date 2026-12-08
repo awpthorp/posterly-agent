@@ -85,8 +85,9 @@ agrees, with `confirm: true` and that `preview_id`.
 Nothing is published by an upload. Chat attachments are not on the hosted
 server until they are imported.
 
-- Small images and video, up to 5MB decoded: `upload_media` with
-  `base64_data` and `filename`.
+- Hosted base64 `upload_media` (`base64_data` and `filename`) is only for
+  request bodies under about 4MB (roughly 3MB decoded). Anything larger uses
+  `create_signed_upload`.
 - A public HTTPS image or video, or a Drive or Dropbox link set to anyone
   with the link, up to about 5MB: `upload_media` with `url`. A private link
   fails. Use `create_media_drop` for a private Drive file, or for a video
@@ -97,8 +98,8 @@ server until they are imported.
   the returned headers, then use `public_url`. Check every slot. Slots expire
   after 15 minutes.
 - Files on the user's computer when this client cannot send the bytes:
-  `create_media_drop`, send `drop_url`, then `list_media` with the drop
-  session id. One link takes up to 20 files.
+  `create_media_drop`, send `drop_url`, then `list_media` with
+  `drop_session_id`. One link takes up to 20 files.
 
 `upload_media` accepts JPEG, PNG, GIF, WebP, MP4, MOV, and WebM. It does not
 accept PDF. `create_signed_upload` and `create_media_drop` also accept PDF up
