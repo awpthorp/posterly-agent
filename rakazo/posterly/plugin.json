@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "posterly",
+  "version": "1.0.0",
+  "description": "Draft, validate, schedule, and manage social content across 18 platforms with posterly.",
+  "author": {
+    "name": "Grassroots Marketing LLC",
+    "email": "alex@poster.ly",
+    "url": "https://www.poster.ly"
+  },
+  "homepage": "https://www.poster.ly",
+  "repository": "https://github.com/awpthorp/posterly-agent",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "scheduling",
+    "marketing",
+    "mcp",
+    "posterly"
+  ]
+}
