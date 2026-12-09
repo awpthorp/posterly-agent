@@ -15,7 +15,7 @@ claude plugin validate .claude-plugin/marketplace.json
 
 Unreleased changes after 1.3.5: the skills now document batch signed uploads (up to 20 files), 20-file media drops, PDF uploads for LinkedIn document posts, and created-by fields, and the pins moved to `posterly-mcp-server@0.52.1` and `@posterly/cli@0.2.0`. The plugin version was deliberately not raised, because a new version means a fresh Claude directory review and a Cursor re-review while that submission is still pending. Raise all plugin versions together (Claude, Cursor, Gemini, both marketplace files, package.json, package-lock.json) when the next store release is cut. Until then, installs that already cached 1.3.5 keep the MCP version they cached.
 
-Keep the three posterly skill copies identical and the two setup skill copies identical. Raise plugin versions together when changing these shared packages. Update the package pins and `registry/server.json` only after the corresponding MCP version is published on npm and deployed. Do not add broad shell pre-approvals to a skill.
+Keep the three posterly skill copies identical and the two setup skill copies identical. Raise plugin versions together when changing these shared packages. Update a package pin only after that MCP version is published on npm and deployed, and only as part of the next store release. `registry/server.json` tracks the published official registry entry and can move ahead of the plugin pin. Do not add broad shell pre-approvals to a skill.
 
 ## Claude
 
@@ -43,9 +43,11 @@ Add the `gemini-cli-extension` GitHub topic after merging. Google's gallery craw
 
 ## Official MCP Registry
 
-`registry/server.json` is the public release metadata copied from the MCP server's canonical metadata in the main app. The **Publish MCP Registry** workflow validates and publishes it using GitHub OIDC. It runs manually, with no long-lived GitHub or registry secret.
+`registry/server.json` is the public release metadata copied from the MCP server's canonical metadata in the main app. It currently matches the published entry `io.github.awpthorp/posterly` 0.71.6: the same version on `posterly-mcp-server`, the remote `https://www.poster.ly/api/mcp`, and the existing icon URL `https://www.poster.ly/android-chrome-512x512.png`. That version is already the latest public entry, so do not run the publish workflow only to repeat it. The Claude, Cursor, and Gemini packages stay on `posterly-mcp-server@0.52.1` until the next store release. 0.71.6 depends on `@modelcontextprotocol/sdk` 1.32.1, while this plugin still overrides that SDK to 1.31.0.
 
-After merging a metadata update:
+The **Publish MCP Registry** workflow validates and publishes `registry/server.json` using GitHub OIDC. It runs manually, with no long-lived GitHub or registry secret.
+
+After merging a later metadata update that is not already published:
 
 ```bash
 gh workflow run publish-registry.yml --repo awpthorp/posterly-agent
@@ -55,7 +57,7 @@ Verify the exact version appears as latest in the public registry API. Keep old 
 
 ## Further directories
 
-- Cline requires a real installation test with Cline using only the README or `llms-install.md`, plus a 400 by 400 PNG. Complete that test before attesting it on a submission issue.
+- Cline requires a real installation test with Cline using only the README or `llms-install.md`, plus a 400 by 400 PNG. That file is `assets/icon-400.png`: the existing posterly logo from `plugins/posterly/assets/logo.png`, resized to 400 by 400 with the same padding, on solid black (`#000000`). The mark uses transparent cutouts for the face and the fold, so those areas take the background colour. The registry `icons` field stays on the published HTTPS icon, because that schema only accepts an HTTPS URL. Gemini's manifest has no icon field. Do not submit the icon from this change. Complete the installation test before attesting it on a submission issue.
 - ClawHub requires MIT-0 licensing for published skills. Agree on that license before publishing a copy; the repository currently uses MIT.
 - Muse needs business verification and reviewer access. No submission history was visible under the personal login on 2026-10-08. Resolve the original publisher identity before submitting again.
 - Glama and Smithery already have public listings; update existing records rather than creating duplicates.
