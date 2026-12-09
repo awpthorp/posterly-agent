@@ -3,8 +3,15 @@
   "name": "io.github.awpthorp/posterly",
   "title": "posterly",
   "description": "Validate, schedule, publish, and analyze social content across 18 platforms with posterly.",
-  "version": "0.52.1",
+  "version": "0.71.6",
   "websiteUrl": "https://www.poster.ly/mcp",
+  "icons": [
+    {
+      "src": "https://www.poster.ly/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/awpthorp/posterly-mcp-server",
     "source": "github"
@@ -13,7 +20,7 @@
     {
       "registryType": "npm",
       "identifier": "posterly-mcp-server",
-      "version": "0.52.1",
+      "version": "0.71.6",
       "transport": {
         "type": "stdio"
       },
@@ -22,15 +29,12 @@
           "name": "POSTERLY_API_KEY",
           "description": "posterly API key. Optional for public signup tools; required for authenticated tools.",
           "format": "string",
-          "isRequired": false,
           "isSecret": true
         },
         {
           "name": "POSTERLY_TOOLSETS",
           "description": "Optional. Comma-separated tool sets to list: core, creative, inbox, google_business, admin, billing (signup tools are always listed). Default: every set. Every tool stays callable by name.",
-          "format": "string",
-          "isRequired": false,
-          "isSecret": false
+          "format": "string"
         }
       ]
     }
