@@ -2,24 +2,23 @@
 
 ## Current package
 
-The Claude, Cursor, and Gemini CLI packages use version 1.3.5 and pin `posterly-mcp-server@0.52.1`. CLI fallbacks pin `@posterly/cli@0.2.0`. The OpenAI package has its own version and release process under `openai/`.
+The Claude plugin is version 1.3.6 and connects to the hosted Claude profile through OAuth. Cursor and Gemini CLI are version 1.3.5 and pin `posterly-mcp-server@0.52.1`. Their CLI fallbacks use `@posterly/cli@0.2.0`. The OpenAI package has its own release process under `openai/`.
 
-Run from this repository root before every release:
+Run from this repository root for a Claude release:
 
 ```bash
 node scripts/validate-template.mjs
 node scripts/validate-distribution.mjs
-claude plugin validate .claude-plugin/plugin.json
+node scripts/test-claude-runtime.mjs
+claude plugin validate .
 claude plugin validate .claude-plugin/marketplace.json
 ```
 
-Unreleased changes after 1.3.5: the skills now document batch signed uploads (up to 20 files), 20-file media drops, PDF uploads for LinkedIn document posts, and created-by fields, and the pins moved to `posterly-mcp-server@0.52.1` and `@posterly/cli@0.2.0`. The plugin version was deliberately not raised, because a new version means a fresh Claude directory review and a Cursor re-review while that submission is still pending. Raise all plugin versions together (Claude, Cursor, Gemini, both marketplace files, package.json, package-lock.json) when the next store release is cut. Until then, installs that already cached 1.3.5 keep the MCP version they cached.
-
-Keep the three posterly skill copies identical and the two setup skill copies identical. Raise plugin versions together when changing these shared packages. Update the package pins and `registry/server.json` only after the corresponding MCP version is published on npm and deployed. Do not add broad shell pre-approvals to a skill.
+Keep the three posterly skill copies identical and the two setup skill copies identical. Raise the Claude plugin and its marketplace version together. Raise the other distributions only when shipping a release for them. Update npm pins and registry metadata after the matching server version is published and deployed. Do not add broad shell pre-approvals to a skill.
 
 ## Claude
 
-Use the existing records at https://claude.ai/directory/manage. The plugin records previously needed changes because package launchers were unpinned. The hosted MCP connector was in review as of 2026-10-08. Local stdio runs in Claude Code and Cowork; web chat uses the separately submitted hosted connector at https://www.poster.ly/api/mcp.
+Use the existing records at https://claude.ai/directory/manage. The plugin records previously needed changes because package launchers were unpinned. The hosted MCP connector was in review as of 2026-10-08. The hosted connector and plugin have separate submission records.
 
 Merge fixes, then use **Check for new commits** on a non-rejected record. A rejected record needs **Resubmit for review** on its Review tab. Verify the scanner is reading the new commit before claiming any finding has cleared. Do not create a duplicate submission or withdraw a record just to refresh it.
 
@@ -62,12 +61,8 @@ Verify the exact version appears as latest in the public registry API. Keep old 
 
 Never commit API keys, reviewer credentials, private logs, or customer data. Reviewer access for one directory does not authorize sharing credentials with another.
 
-## Claude locked runtime
+## Claude runtime
 
-Release 1.3.5 declares MCP 0.52.1 in the root package.json and package-lock.json. Claude installs those frozen dependencies without lifecycle scripts when it copies the plugin into its cache. The local server runs the installed Node entry point and gets its key from the sensitive userConfig option. For a local path install, run npm ci --ignore-scripts first. Cursor and Gemini retain their exactly pinned npx launchers.
+The plugin uses the existing HTTPS MCP endpoint at `https://www.poster.ly/api/mcp?profile=claude`. Claude manages OAuth and stores the resulting tokens. The plugin ships no Node dependencies and runs no local process. Its default `skills/` entries include the publishing workflow and setup.
 
-## Claude directory scope
-
-The Claude marketplace entry explicitly loads `claude-skills/posterly` and `claude-skills/setup` and sets `POSTERLY_DIRECTORY_PROFILE=claude`. MCP 0.52.1 supplies 55 local tools with functional descriptions. AI media generation, generation-job helpers, billing mutations, and legacy aliases are unavailable. Claude skills do not offer CLI or REST fallbacks for excluded operations. Cursor and Gemini use the standard catalog. The matching hosted review endpoint is `https://www.poster.ly/api/mcp?profile=claude`; approval and endpoint changes are separate portal actions.
-
-The frozen runtime overrides the MCP SDK to 1.31.0, the patched 1.x version for GHSA-6qxp-vccf-f47h. The advisory explicitly excludes server and stdio roles, but the override also clears the dependency audit. A real stdio test validates the installed published package and rejects excluded names before any REST request.
+The restricted catalog covers social publishing, existing-media uploads, text captions, social inboxes, and analytics. AI media generation, billing mutations, and legacy aliases are unavailable. Claude skills keep those operations out of the plugin workflow. Cursor and Gemini keep the standard local catalog.

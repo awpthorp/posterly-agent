@@ -37,15 +37,14 @@ Use hosted MCP when the runtime can call MCP tools (Claude Code plugin, Cursor, 
 
 Do not invent a second product surface, UI, Autopilot, or a live Claude Connectors listing. If MCP tools are missing, point the user at the MCP docs rather than pasting a long REST map.
 
-Local stdio is optional: `npx -y posterly-mcp-server@0.52.1` with `POSTERLY_API_KEY` in the environment. Claude Code plugins that ship this package can load MCP from `.mcp.json` using plugin `userConfig.api_key`.
+The posterly plugin for Claude configures its [restricted MCP endpoint](https://www.poster.ly/api/mcp?profile=claude) in `.mcp.json`. Sign in to posterly through Claude’s connection controls. Claude Code users can open `/mcp` to authenticate. Standalone clients that support stdio can use the pinned `posterly-mcp-server@0.52.1` package.
 
 ## Auth
 
 API and MCP access need a paid posterly plan with API access. Starter + API is available from $10/month; check current pricing on the signup page.
 
-- Environment: `POSTERLY_API_KEY` (starts with `pst_live_`)
-- Claude plugin: `userConfig.api_key`, injected as `POSTERLY_API_KEY`
-- Header: `Authorization: Bearer <POSTERLY_API_KEY>`
+- Claude plugin: sign in to posterly in the browser when Claude prompts you.
+- Standalone clients that use API keys: follow the secure setup in the [MCP docs](https://www.poster.ly/docs/integrations/mcp).
 
 If the key is missing, send the user to https://www.poster.ly/mcp or https://www.poster.ly/agents/signup. Do not collect card numbers, posterly passwords, or social passwords. Do not invent a signup flow.
 
@@ -111,7 +110,7 @@ Tell the user the post was created, share any dashboard link the tool returned, 
 
 ## Fallback
 
-If MCP is unavailable and the user has a shell, `npx -y @posterly/cli@0.2.0` uses the same key. Prefer MCP when tools are present. For several files at once, `npx -y @posterly/cli@0.2.0 media:signed-upload a.jpg b.jpg` (or `--files '<json>'`) mints a slot per file; multiple files need CLI 0.2.0 or later.
+If you are using the posterly plugin for Claude, reconnect its MCP server in Claude. For other installations, if MCP is unavailable and the user has a shell, `npx -y @posterly/cli@0.2.0` uses the same key. Prefer MCP when tools are present. For several files at once, `npx -y @posterly/cli@0.2.0 media:signed-upload a.jpg b.jpg` (or `--files '<json>'`) mints a slot per file; multiple files need CLI 0.2.0 or later.
 
 ## Links
 
@@ -121,4 +120,4 @@ If MCP is unavailable and the user has a shell, `npx -y @posterly/cli@0.2.0` use
 
 ## Claude directory scope
 
-Claude directory installs set `POSTERLY_DIRECTORY_PROFILE=claude` and use `https://www.poster.ly/api/mcp?profile=claude` for hosted connections. In this profile, AI image, video, and audio generation, billing mutations, and legacy tool aliases are unavailable. Do not switch profiles or use CLI or REST fallbacks for excluded operations. Use canonical live tool schemas and their view or action selectors. Other clients retain the standard catalog.
+The posterly plugin for Claude connects to the Claude directory profile over HTTPS using OAuth. In this profile, AI image, video, and audio generation, billing mutations, and legacy tool aliases are unavailable. Do not switch profiles or use CLI or REST fallbacks for excluded operations. Use canonical live tool schemas and their view or action selectors. Other clients retain the standard catalog.
