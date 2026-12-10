@@ -6,19 +6,6 @@ description: >-
   Pinterest, Google Business Profile, and others). Use when the user wants
   to list accounts, draft or validate a post, schedule or publish, or
   manage social publishing through hosted MCP rather than a dashboard.
-metadata:
-  openclaw:
-    requires:
-      env:
-        - POSTERLY_API_KEY
-    primaryEnv: POSTERLY_API_KEY
-  clawdbot:
-    emoji: "📣"
-    requires:
-      bins: []
-      env:
-        - POSTERLY_API_KEY
-        - POSTERLY_URL
 ---
 
 # posterly
@@ -27,35 +14,18 @@ Agent skill for the posterly hosted MCP. Prefer MCP tools over inventing REST or
 
 Use this skill when the user wants to schedule or publish social posts, list connected accounts, or validate a draft before it goes live.
 
-## When to use hosted MCP
+## Connect
 
-Use hosted MCP when the runtime can call MCP tools (Claude Code plugin, Cursor, or any MCP client).
+The plugin connects to posterly over HTTPS with OAuth. In Claude Code, open the MCP menu, select posterly, and authenticate in the browser. The setup skill helps users connect on the Claude surface they are using. Keep account credentials out of the conversation.
 
-- Docs: https://www.poster.ly/mcp
-- Endpoint: `POST https://www.poster.ly/api/mcp`
-- `GET https://www.poster.ly/api/mcp` returns server info without auth
-
-Do not invent a second product surface, UI, Autopilot, or a live Claude Connectors listing. If MCP tools are missing, point the user at the MCP docs rather than pasting a long REST map.
-
-The posterly plugin for Claude configures its [restricted MCP endpoint](https://www.poster.ly/api/mcp?profile=claude) in `.mcp.json`. Sign in to posterly through Claude’s connection controls. Claude Code users can open `/mcp` to authenticate. Standalone clients that support stdio can use the pinned `posterly-mcp-server@0.52.1` package.
-
-## Auth
-
-API and MCP access need a paid posterly plan with API access. Starter + API is available from $10/month; check current pricing on the signup page.
-
-- Claude plugin: sign in to posterly in the browser when Claude prompts you.
-- Standalone clients that use API keys: follow the secure setup in the [MCP docs](https://www.poster.ly/docs/integrations/mcp).
-
-If the key is missing, send the user to https://www.poster.ly/mcp or https://www.poster.ly/agents/signup. Do not collect card numbers, posterly passwords, or social passwords. Do not invent a signup flow.
-
-Never start signup if `whoami` already works. Never ask the user to paste a key they already have.
+Create a posterly account and enable API access if needed. If the user is already connected, start with `whoami`.
 
 ## Safe publish loop
 
 Follow this loop for almost every publishing task. Confirm with the human before any write.
 
 1. **whoami**
-   Confirm the key, workspace, and scopes. Call this at the start of a session.
+   Confirm the connection, workspace, and scopes. Call this at the start of a session.
 
 2. **List accounts**
    Call `list_accounts`. If the user named a brand or client, resolve it with brand tools first, then use the social account IDs.
@@ -76,8 +46,7 @@ Confirm the exact target before:
 - `create_post` / `create_posts_batch`
 - Delete post, post group, comment, or disconnect
 - Review replies, DMs, hide or unhide comments
-- Spending AI credits
-- Billing or API-key changes
+- API-key changes
 
 Do not pass `confirm: true` until the user has approved that action.
 
@@ -85,8 +54,8 @@ Do not pass `confirm: true` until the user has approved that action.
 
 Prefer MCP names. Do not dump raw JSON unless the user is debugging.
 
-- `whoami`, `list_accounts`, `list_brands`, `list_platforms`, `get_platform_schema`
-- `validate_post`, `list_posts`, `get_post`, `get_post_missing`
+- `whoami`, `list_accounts`, `list_brands`, `list_platforms`
+- `validate_post`, `list_posts`, `get_post`, `list_analytics`
 - `find_available_slot`, `list_media`, `list_activity`
 - Analytics tools when the user asks how content performed
 
@@ -104,20 +73,20 @@ Accepted types are an explicit allowlist: JPEG, PNG, GIF, WebP, MP4, MOV, WebM, 
 
 Fresh uploads are checked when a post is created, updated, or created in a batch. A video that cannot be repaired automatically, such as one with a low frame rate, comes back as a warning rather than a block, so show any `warnings` to the user before they confirm.
 
+
 ## After create
 
 Tell the user the post was created, share any dashboard link the tool returned, and offer the next natural step. Inspect failed posts before retrying. Do not republish reconnect, re-upload, or edit-and-retry failures until the user has done that work.
 
-## Fallback
+## Reconnect
 
-If you are using the posterly plugin for Claude, reconnect its MCP server in Claude. For other installations, if MCP is unavailable and the user has a shell, `npx -y @posterly/cli@0.2.0` uses the same key. Prefer MCP when tools are present. For several files at once, `npx -y @posterly/cli@0.2.0 media:signed-upload a.jpg b.jpg` (or `--files '<json>'`) mints a slot per file; multiple files need CLI 0.2.0 or later.
+If MCP is unavailable, direct the user to the posterly connection controls in Claude or the setup guide.
 
 ## Links
 
 - MCP: https://www.poster.ly/mcp
-- Hosted MCP: https://www.poster.ly/api/mcp
 - Agents signup: https://www.poster.ly/agents/signup
 
 ## Claude directory scope
 
-The posterly plugin for Claude connects to the Claude directory profile over HTTPS using OAuth. In this profile, AI image, video, and audio generation, billing mutations, and legacy tool aliases are unavailable. Do not switch profiles or use CLI or REST fallbacks for excluded operations. Use canonical live tool schemas and their view or action selectors. Other clients retain the standard catalog.
+This plugin uses the restricted Claude directory catalog. It supports social publishing, existing-media uploads, text captions, analytics, and social inboxes. AI image, video, and audio generation and billing mutations are unavailable. Account signup and payments take place in the user’s browser. Legacy tool aliases are unavailable; use the live canonical schemas and their view or action selectors.
