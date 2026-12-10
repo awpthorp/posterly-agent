@@ -11,14 +11,14 @@ Schedule, publish, and manage social content across **18 platforms** with [poste
 - Find open posting slots and avoid schedule collisions
 - Pull account and per-post analytics
 - Manage Google Business Profile reviews, replies, audits, and gallery media
-- Generate AI captions, images, and video through posterly endpoints
+- Generate text captions through the Claude plugin. Standalone posterly integrations also offer image and video generation.
 - Monitor publish outcomes via activity feeds and webhooks
 
-One API key unlocks three interfaces:
+A posterly plan with API access supports these interfaces:
 
 | Interface | Best for | Entry point |
 | --- | --- | --- |
-| MCP | Claude Code, Claude Desktop, Cursor | Bundled `.mcp.json` or `npx -y posterly-mcp-server@0.52.1` |
+| MCP | Claude and other MCP clients | The Claude plugin connects with OAuth. Other clients can use [hosted or local setup](https://www.poster.ly/mcp). |
 | CLI | Terminal agents, scripts, CI | `npx -y @posterly/cli@0.2.0` |
 | REST | Everything else | `https://www.poster.ly/api/v1` |
 
@@ -31,7 +31,7 @@ Add the marketplace, then install the plugin:
 /plugin install posterly@posterly-agent
 ```
 
-When prompted, set your **posterly API key** (plugin userConfig). It is injected into the bundled MCP server as `POSTERLY_API_KEY`.
+Open `/mcp` in Claude Code, select the posterly server, and choose **Authenticate**. Sign in to posterly in your browser. The plugin connects over HTTPS to `https://www.poster.ly/api/mcp?profile=claude` and uses the permissions you grant. Existing plugin users can update to 1.3.6 and sign in there.
 
 ### Guided setup skill
 
@@ -41,7 +41,7 @@ After the plugin is installed, run:
 /posterly:setup
 ```
 
-That walkthrough covers API key creation, env/userConfig, `doctor`, and `accounts:list`.
+The walkthrough checks your sign-in and helps you connect a social account. The Claude plugin uses the restricted tool catalog for social publishing, existing-media uploads, captions, inboxes, and analytics. AI media generation and billing changes are unavailable in this profile. See the [privacy policy](https://www.poster.ly/privacy) for how posterly handles connected data.
 
 ## Install for Gemini CLI
 
@@ -49,7 +49,7 @@ That walkthrough covers API key creation, env/userConfig, `doctor`, and `account
 gemini extensions install https://github.com/awpthorp/posterly-agent
 ```
 
-Enter your posterly API key in the sensitive setting when prompted. The extension loads the same pinned MCP server and publishing skills as the Claude and Cursor packages. Run `/mcp` to check the connection, then ask it to list your connected accounts.
+Enter your posterly API key in the sensitive setting when prompted. The extension loads the same pinned local MCP package as the Cursor plugin. Run `/mcp` to check the connection, then ask it to list your connected accounts.
 
 To update: `gemini extensions update posterly`. The Gemini CLI gallery indexes public repositories tagged `gemini-cli-extension`; gallery availability requires its crawler to validate this release.
 
@@ -109,13 +109,7 @@ publication are still pending.
 
 1. Create a posterly account at [poster.ly](https://www.poster.ly) and connect your social accounts.
 2. Enable API access ([Dashboard -> Settings -> API Keys](https://www.poster.ly/dashboard/api)). Requires a paid plan with API access. Starter + API is available from $10/month.
-3. Give the key to Claude (plugin userConfig) or your shell:
-
-```bash
-export POSTERLY_API_KEY=pst_live_...
-# optional override (default https://www.poster.ly)
-# export POSTERLY_URL=https://www.poster.ly
-```
+3. Sign in through Claude’s MCP connection screen, or follow the [CLI authentication guide](https://www.poster.ly/docs/integrations/cli) for a standalone shell setup.
 
 4. Smoke test:
 

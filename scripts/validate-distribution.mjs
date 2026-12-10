@@ -1,15 +1,14 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 const read = (file) => readFile(file, "utf8");
 const json = async (file) => JSON.parse(await read(file));
 const claude = await json(".claude-plugin/plugin.json");
 const cursor = await json("plugins/posterly/.cursor-plugin/plugin.json");
 const gemini = await json("gemini-extension.json");
-assert.equal(claude.version, cursor.version);
-assert.equal(claude.version, gemini.version);
-for (const file of [".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json"]) {
-  assert.equal((await json(file)).metadata.version, claude.version, file);
-}
+assert.equal(cursor.version, gemini.version);
+const claudeMarketplace = await json(".claude-plugin/marketplace.json");
+assert.equal(claudeMarketplace.metadata.version, claude.version);
+assert.equal((await json(".cursor-plugin/marketplace.json")).metadata.version, cursor.version);
 const registry = await json("registry/server.json");
 assert.equal(registry.version, registry.packages[0].version);
 for (const file of ["plugins/posterly/mcp.json", "gemini-extension.json"]) {
@@ -18,25 +17,23 @@ for (const file of ["plugins/posterly/mcp.json", "gemini-extension.json"]) {
   assert.deepEqual(server.args, ["-y", `posterly-mcp-server@${registry.version}`], file);
 }
 const claudeServer = (await json(".mcp.json")).mcpServers.posterly;
-assert.equal(claudeServer.command, "node");
-assert.deepEqual(claudeServer.args, ["${CLAUDE_PLUGIN_ROOT}/node_modules/posterly-mcp-server/dist/index.js"]);
-assert.equal(claudeServer.env.POSTERLY_API_KEY, "${user_config.api_key}");
-assert.equal(claudeServer.env.POSTERLY_DIRECTORY_PROFILE, "claude");
-const claudeEntry = (await json(".claude-plugin/marketplace.json")).plugins[0];
-assert.deepEqual(claudeEntry.skills, ["./claude-skills/posterly", "./claude-skills/setup"]);
+assert.deepEqual(claudeServer, {
+  type: "http",
+  url: "https://www.poster.ly/api/mcp?profile=claude",
+});
+assert.equal(claude.userConfig, undefined);
+const claudeEntry = claudeMarketplace.plugins[0];
+assert.equal(claudeEntry.source, "./");
 assert.equal(claudeEntry.strict, true);
+assert.equal(claudeEntry.skills, undefined);
 assert.equal(claude.skills, undefined);
-for (const name of ["posterly", "setup"]) assert((await read(`claude-skills/${name}/SKILL.md`)).includes("Claude directory scope"));
-assert.equal(claude.userConfig.api_key.sensitive, true);
-const packageManifest = await json("package.json");
-const lock = await json("package-lock.json");
-assert.equal(packageManifest.dependencies["posterly-mcp-server"], registry.version);
-assert.deepEqual(lock.packages[""].dependencies, packageManifest.dependencies);
-assert.equal(packageManifest.overrides["@modelcontextprotocol/sdk"], "1.31.0");
-assert.equal(lock.packages["node_modules/@modelcontextprotocol/sdk"].version, "1.31.0");
-for (const [path, pkg] of Object.entries(lock.packages)) {
-  if (!path) continue;
-  assert(pkg.version && pkg.integrity && pkg.resolved.startsWith("https://registry.npmjs.org/"), path);
+for (const file of ["package.json", "package-lock.json"]) {
+  await assert.rejects(access(file), { code: "ENOENT" });
+}
+for (const name of ["posterly", "setup"]) {
+  const instructions = await read(`skills/${name}/SKILL.md`);
+  assert(instructions.includes("Claude directory scope"), name);
+  assert(instructions.includes("/mcp"), name);
 }
 const skill = await read("skills/posterly/SKILL.md");
 assert.equal(await read("SKILL.md"), skill);
@@ -53,4 +50,4 @@ const icon = await readFile(".claude-plugin/icon.png");
 assert.equal(icon.readUInt32BE(16), 512);
 assert.equal(icon.readUInt32BE(20), 512);
 assert(icon.length < 2 * 1024 * 1024);
-console.log(`Distribution validation passed: plugin ${claude.version}, MCP ${registry.version}`);
+console.log(`Distribution validation passed: Claude ${claude.version}, Cursor and Gemini ${cursor.version}, local MCP ${registry.version}`);

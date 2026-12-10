@@ -1,14 +1,8 @@
 {
   "mcpServers": {
     "posterly": {
-      "command": "node",
-      "args": [
-        "${CLAUDE_PLUGIN_ROOT}/node_modules/posterly-mcp-server/dist/index.js"
-      ],
-      "env": {
-        "POSTERLY_API_KEY": "${user_config.api_key}",
-        "POSTERLY_DIRECTORY_PROFILE": "claude"
-      }
+      "type": "http",
+      "url": "https://www.poster.ly/api/mcp?profile=claude"
     }
   }
 }

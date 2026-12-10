@@ -1,7 +1,7 @@
 {
   "name": "posterly",
   "displayName": "posterly",
-  "version": "1.3.5",
+  "version": "1.3.6",
   "description": "Social publishing for Claude: validate and schedule posts, upload existing media, manage social inboxes, and read analytics across 18 platforms through MCP.",
   "author": {
     "name": "posterly",
@@ -30,13 +30,5 @@
     "slack",
     "discord"
   ],
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "posterly API key",
-      "description": "From Dashboard \u2192 Settings \u2192 API Keys (starts with pst_live_). Requires a paid plan with API access. Starter + API is available from $10/month.",
-      "sensitive": true,
-      "required": true
-    }
-  }
+  "privacyPolicyUrl": "https://www.poster.ly/privacy"
 }
