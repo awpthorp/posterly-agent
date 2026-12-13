@@ -88,7 +88,7 @@ Prefer MCP names. Do not dump raw JSON unless the user is debugging.
 - `whoami`, `list_accounts`, `list_brands`, `list_platforms` (pass `view` `schema` for one account's settings)
 - `validate_post`, `list_posts`, `get_post` (pass `view` `missing` for an incomplete or failed post)
 - `find_available_slot`, `list_media`, `list_activity`
-- `list_analytics` when the user asks how content performed
+- `list_analytics` when the user asks how content performed. `view` is required: `accounts` for a period summary, `posts` for per-post metrics, or `insights` for feedback on a post. `accounts` and `posts` need `account_id`.
 
 `get_post` and `list_posts` show when each post was created and who created it (`created_by`: `user_id`, `name`, `source`).
 
