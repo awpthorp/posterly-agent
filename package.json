@@ -1,0 +1,10 @@
+{
+  "name": "posterly-agent",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Locked runtime dependency for the posterly stdio MCP server",
+  "license": "MIT",
+  "dependencies": {
+    "posterly-mcp-server": "0.71.9"
+  }
+}
