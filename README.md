@@ -19,7 +19,7 @@ A posterly plan with API access supports these interfaces:
 | Interface | Best for | Entry point |
 | --- | --- | --- |
 | MCP | Claude and other MCP clients | The Claude plugin connects with OAuth. Other clients can use [hosted or local setup](https://www.poster.ly/mcp). |
-| CLI | Terminal agents, scripts, CI | `npx -y @posterly/cli@0.2.0` |
+| CLI | Terminal agents, scripts, CI | `npx -y @posterly/cli@0.2.3` |
 | REST | Everything else | `https://www.poster.ly/api/v1` |
 
 ## Install for Claude Code
@@ -31,7 +31,7 @@ Add the marketplace, then install the plugin:
 /plugin install posterly@posterly-agent
 ```
 
-Open `/mcp` in Claude Code, select the posterly server, and choose **Authenticate**. Sign in to posterly in your browser. The plugin connects over HTTPS to `https://www.poster.ly/api/mcp?profile=claude` and uses the permissions you grant. Existing plugin users can update to 1.3.6 and sign in there.
+Open `/mcp` in Claude Code, select the posterly server, and choose **Authenticate**. Sign in to posterly in your browser. The plugin connects over HTTPS to `https://www.poster.ly/api/mcp?profile=claude` and uses the permissions you grant. Existing plugin users can update to 1.4.0 and sign in there.
 
 ### Guided setup skill
 
@@ -49,7 +49,7 @@ The walkthrough checks your sign-in and helps you connect a social account. The 
 gemini extensions install https://github.com/awpthorp/posterly-agent
 ```
 
-Enter your posterly API key in the sensitive setting when prompted. The extension loads the same pinned local MCP package as the Cursor plugin. Run `/mcp` to check the connection, then ask it to list your connected accounts.
+Enter your posterly API key in the sensitive setting when prompted. The extension loads the same pinned local MCP package as the Cursor plugin and the Grok plugin, `posterly-mcp-server@0.71.9`. Run `/mcp` to check the connection, then ask it to list your connected accounts.
 
 To update: `gemini extensions update posterly`. The Gemini CLI gallery indexes public repositories tagged `gemini-cli-extension`; gallery availability requires its crawler to validate this release.
 
@@ -114,14 +114,14 @@ publication are still pending.
 4. Smoke test:
 
 ```bash
-npx -y @posterly/cli@0.2.0 doctor --pretty
-npx -y @posterly/cli@0.2.0 accounts:list --pretty
+npx -y @posterly/cli@0.2.3 doctor --pretty
+npx -y @posterly/cli@0.2.3 accounts:list --pretty
 ```
 
 Global install is optional:
 
 ```bash
-npm i -g @posterly/cli@0.2.0
+npm i -g @posterly/cli@0.2.3
 posterly doctor --pretty
 ```
 

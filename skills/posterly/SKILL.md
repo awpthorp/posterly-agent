@@ -35,9 +35,9 @@ Use hosted MCP when the runtime can call MCP tools (Claude Code plugin, Cursor, 
 - Endpoint: `POST https://www.poster.ly/api/mcp`
 - `GET https://www.poster.ly/api/mcp` returns server info without auth
 
-Do not invent a second product surface, UI, Autopilot, or a live Claude Connectors listing. If MCP tools are missing, point the user at the MCP docs rather than pasting a long REST map.
+Do not invent a second product surface, a dashboard UI, or a live Claude Connectors listing. If MCP tools are missing, point the user at the MCP docs rather than pasting a long REST map.
 
-The posterly plugin for Claude configures its [restricted MCP endpoint](https://www.poster.ly/api/mcp?profile=claude) in `.mcp.json`. Sign in to posterly through Claude’s connection controls. Claude Code users can open `/mcp` to authenticate. Standalone clients that support stdio can use the pinned `posterly-mcp-server@0.52.1` package.
+The posterly plugin for Claude configures its [restricted MCP endpoint](https://www.poster.ly/api/mcp?profile=claude) in `.mcp.json`. Sign in to posterly through Claude’s connection controls. Claude Code users can open `/mcp` to authenticate. Standalone clients that support stdio, including Cursor, Gemini CLI, Cline, and the Grok plugin, use the pinned `posterly-mcp-server@0.71.9` package.
 
 ## Auth
 
@@ -85,10 +85,10 @@ Do not pass `confirm: true` until the user has approved that action.
 
 Prefer MCP names. Do not dump raw JSON unless the user is debugging.
 
-- `whoami`, `list_accounts`, `list_brands`, `list_platforms`, `get_platform_schema`
-- `validate_post`, `list_posts`, `get_post`, `get_post_missing`
+- `whoami`, `list_accounts`, `list_brands`, `list_platforms` (pass `view` `schema` for one account's settings)
+- `validate_post`, `list_posts`, `get_post` (pass `view` `missing` for an incomplete or failed post)
 - `find_available_slot`, `list_media`, `list_activity`
-- Analytics tools when the user asks how content performed
+- `list_analytics` when the user asks how content performed. `view` is required: `accounts` for a period summary, `posts` for per-post metrics, or `insights` for feedback on a post. `accounts` and `posts` need `account_id`.
 
 `get_post` and `list_posts` show when each post was created and who created it (`created_by`: `user_id`, `name`, `source`).
 
@@ -110,7 +110,7 @@ Tell the user the post was created, share any dashboard link the tool returned, 
 
 ## Fallback
 
-If you are using the posterly plugin for Claude, reconnect its MCP server in Claude. For other installations, if MCP is unavailable and the user has a shell, `npx -y @posterly/cli@0.2.0` uses the same key. Prefer MCP when tools are present. For several files at once, `npx -y @posterly/cli@0.2.0 media:signed-upload a.jpg b.jpg` (or `--files '<json>'`) mints a slot per file; multiple files need CLI 0.2.0 or later.
+If you are using the posterly plugin for Claude, reconnect its MCP server in Claude. For other installations, if MCP is unavailable and the user has a shell, `npx -y @posterly/cli@0.2.3` uses the same key. Prefer MCP when tools are present. For several files at once, `npx -y @posterly/cli@0.2.3 media:signed-upload a.jpg b.jpg` (or `--files '<json>'`) mints a slot per file; multiple files need CLI 0.2.0 or later.
 
 ## Links
 

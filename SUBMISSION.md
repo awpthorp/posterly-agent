@@ -2,7 +2,7 @@
 
 ## Current package
 
-The Claude plugin is version 1.3.6 and connects to the hosted Claude profile through OAuth. Cursor and Gemini CLI are version 1.3.5 and pin `posterly-mcp-server@0.52.1`. Their CLI fallbacks use `@posterly/cli@0.2.0`. The OpenAI package has its own release process under `openai/`.
+Plugin version 1.4.0. The Claude plugin connects to the hosted Claude profile through OAuth in `.mcp.json`. Cursor, Gemini CLI, Cline, and the Grok plugin pin `posterly-mcp-server@0.71.9`, the latest version published on npm. `package.json` and `package-lock.json` lock that same version. CLI fallbacks use `@posterly/cli@0.2.3`. The published server still depends on Zod 3.25.76, which `npm audit` reports as a high advisory. This release does not override that dependency. The OpenAI package has its own release process under `openai/`.
 
 Run from this repository root for a Claude release:
 
@@ -63,6 +63,6 @@ Never commit API keys, reviewer credentials, private logs, or customer data. Rev
 
 ## Claude runtime
 
-The plugin uses the existing HTTPS MCP endpoint at `https://www.poster.ly/api/mcp?profile=claude`. Claude manages OAuth and stores the resulting tokens. The plugin ships no Node dependencies and runs no local process. Its default `skills/` entries include the publishing workflow and setup.
+The Claude plugin uses the existing HTTPS MCP endpoint at `https://www.poster.ly/api/mcp?profile=claude`. Claude manages OAuth and stores the resulting tokens. That connection does not launch a local process. Cursor, Gemini CLI, Cline, and the Grok plugin launch the pinned npm package, and `package.json` locks that dependency. The default `skills/` entries include the publishing workflow and setup.
 
 The restricted catalog covers social publishing, existing-media uploads, text captions, social inboxes, and analytics. AI media generation, billing mutations, and legacy aliases are unavailable. Claude skills keep those operations out of the plugin workflow. Cursor and Gemini keep the standard local catalog.

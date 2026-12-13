@@ -16,7 +16,7 @@ If `whoami` fails or the tools are missing, open the posterly connection in Clau
 
 ## First run in other installations
 
-Probe once. If MCP `whoami` or `npx -y @posterly/cli@0.2.0 doctor --pretty` succeeds, skip onboarding. Never start signup. Never ask the user to paste a key they already have. Prefer MCP tools for day-to-day work after the probe succeeds.
+Probe once. If MCP `whoami` or `npx -y @posterly/cli@0.2.3 doctor --pretty` succeeds, skip onboarding. Never start signup. Never ask the user to paste a key they already have. Prefer MCP tools for day-to-day work after the probe succeeds.
 
 If the probe fails, posterly is a social scheduler. API and MCP access need a paid plan with API access. Starter + API is available from $10/month; check current pricing on the signup page. Never collect card numbers, posterly passwords, or social passwords. Payment and password setup stay in the user's browser.
 
@@ -33,8 +33,8 @@ Signup APIs never return a `pst_live_` key. Do not dump raw JSON. Narrate progre
 ### Path 2: CLI login (shell, existing or new account)
 
 ```bash
-npx -y @posterly/cli@0.2.0 auth:login
-npx -y @posterly/cli@0.2.0 doctor --pretty
+npx -y @posterly/cli@0.2.3 auth:login
+npx -y @posterly/cli@0.2.3 doctor --pretty
 ```
 
 ### Path 3: human pages

@@ -1,0 +1,16 @@
+{
+  "name": "posterly",
+  "displayName": "posterly",
+  "version": "1.4.0",
+  "description": "Schedule, validate, and publish social posts across 18 platforms from Grok. Connect a posterly API key and the agent can list accounts, upload media, find open slots, and schedule or repair posts.",
+  "author": {
+    "name": "posterly",
+    "email": "alex@poster.ly",
+    "url": "https://www.poster.ly"
+  },
+  "homepage": "https://www.poster.ly/agents",
+  "repository": "https://github.com/awpthorp/posterly-agent",
+  "license": "MIT",
+  "keywords": ["posterly"],
+  "mcpServers": "./.grok-plugin/mcp.json"
+}
