@@ -15,6 +15,19 @@ Install the posterly plugin and select its posterly MCP connection. To install d
 
 The plugin connects to [posterly’s Claude MCP endpoint](https://www.poster.ly/api/mcp/claude) over HTTPS. It sends your tool requests and OAuth authorization to posterly. Claude stores the connection tokens. posterly uses the tools you request to read or update your selected workspace and its connected social accounts. The plugin ships no local runtime or third-party dependencies.
 
+## What the tools can do in your name
+
+The posterly server has tools that act on your posterly workspace and on the social accounts connected to it. Actions that post publicly or delete something show a preview first and run only after you confirm.
+
+- **Publish:** create, schedule, edit and publish posts to your connected social accounts, one at a time or in a batch, and upload media to your posterly library.
+- **Send:** reply to comments, send direct messages, and reply to Google Business reviews from your connected accounts.
+- **Delete:** delete posts, delete or hide comments, delete Google Business media, and disconnect a social account from posterly.
+- **Change access:** create and delete posterly API keys, manage OAuth clients and webhooks, and invite, remove or change the role of workspace members.
+- **Pause:** pause and resume publishing for the workspace.
+- **Read:** list accounts, posts, media, analytics, comments, conversations, reviews and activity.
+
+The tools cannot pay for anything or change your plan or billing. Payments and plan changes happen only on poster.ly in your browser.
+
 ## Example prompts
 
 - List the social accounts connected to my posterly workspace.
