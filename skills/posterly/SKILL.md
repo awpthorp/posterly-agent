@@ -66,7 +66,7 @@ Prefer MCP names. Do not dump raw JSON unless the user is debugging.
 Chat paperclips do not reach hosted MCP. Use the upload path the runtime can actually run:
 
 - Small files: `upload_media`.
-- A laptop file in a client that cannot send bytes (ChatGPT web, Claude.ai, Gemini web): `create_media_drop`, then send the user the drop URL. One link takes up to 20 files (`max_files` is 1 to 20, default 10). Afterwards call `list_media` with the drop session ID to read each `public_url`.
+- A laptop file in a client that cannot send bytes (such as Claude.ai): `create_media_drop`, then send the user the drop URL. One link takes up to 20 files (`max_files` is 1 to 20, default 10). Afterwards call `list_media` with the drop session ID to read each `public_url`.
 - Larger files, or several files at once, when the runtime can HTTP PUT: `create_signed_upload`. Pass one file (`filename`, `content_type`, `size`) or `files` with up to 20 `{filename, content_type, size}` items in one call. Do not mix the two forms. Each file gets its own slot (`upload_url`, `public_url`, `headers`) or its own error, so check every slot and retry only the files that failed. PUT the raw bytes to `upload_url` with the returned headers. Slots expire after 15 minutes.
 
 Accepted types are an explicit allowlist: JPEG, PNG, GIF, WebP, MP4, MOV, WebM, and PDF (up to 50MB). HEIC is not accepted, so ask the user to export it as JPG or PNG. A PDF is only for LinkedIn document posts: set `post_type` to `document`, `media_url` to the PDF `public_url`, and `settings.document_title` (required).
@@ -89,4 +89,4 @@ If MCP is unavailable, direct the user to the posterly connection controls in Cl
 
 ## Claude directory scope
 
-This plugin uses the restricted Claude directory catalog. It supports social publishing, existing-media uploads, text captions, analytics, and social inboxes. AI image, video, and audio generation and billing mutations are unavailable. Account signup and payments take place in the user’s browser. Legacy tool aliases are unavailable; use the live canonical schemas and their view or action selectors.
+This plugin uses the restricted Claude directory catalog. It supports social publishing, existing-media uploads, analytics, and social inboxes. AI image, video, audio, and caption generation and billing mutations are unavailable. Account signup and payments take place in the user’s browser. Legacy tool aliases are unavailable; use the live canonical schemas and their view or action selectors.

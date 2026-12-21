@@ -13,7 +13,7 @@ Install the posterly plugin and select its posterly MCP connection. To install d
 ```
  In Claude Code, open the MCP menu with `/mcp` and select **Authenticate**. Sign in on posterly in your browser, then run `/posterly:setup` to check your connection. A posterly plan with API access is required.
 
-The plugin connects to [posterly’s Claude MCP endpoint](https://www.poster.ly/api/mcp?profile=claude) over HTTPS. It sends your tool requests and OAuth authorization to posterly. Claude stores the connection tokens. posterly uses the tools you request to read or update your selected workspace and its connected social accounts. The plugin ships no local runtime or third-party dependencies.
+The plugin connects to [posterly’s Claude MCP endpoint](https://www.poster.ly/api/mcp/claude) over HTTPS. It sends your tool requests and OAuth authorization to posterly. Claude stores the connection tokens. posterly uses the tools you request to read or update your selected workspace and its connected social accounts. The plugin ships no local runtime or third-party dependencies.
 
 ## Example prompts
 

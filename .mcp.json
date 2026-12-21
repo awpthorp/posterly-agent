@@ -2,7 +2,7 @@
   "mcpServers": {
     "posterly": {
       "type": "http",
-      "url": "https://www.poster.ly/api/mcp?profile=claude"
+      "url": "https://www.poster.ly/api/mcp/claude"
     }
   }
 }

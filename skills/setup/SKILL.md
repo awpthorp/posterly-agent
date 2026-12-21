@@ -16,4 +16,4 @@ If sign-in fails, use [posterly’s Claude setup guide](https://www.poster.ly/cl
 
 ## Claude directory scope
 
-The plugin supports social publishing, existing-media uploads, text captions, analytics and social inboxes. AI image, video and audio generation and billing changes are unavailable through the plugin.
+The plugin supports social publishing, existing-media uploads, analytics and social inboxes. AI image, video, audio and caption generation and billing changes are unavailable through the plugin.
